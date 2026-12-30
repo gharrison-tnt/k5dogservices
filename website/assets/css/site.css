@@ -78,7 +78,7 @@ p { margin: 0; }
 .brand { display: flex; align-items: center; gap: 14px; }
 .brand-logo { height: 64px; width: auto; }
 .brand-tag { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--teal); padding-left: 14px; border-left: 1px solid rgba(27,42,68,0.18); line-height: 1.4; }
-@media (max-width: 560px) { .brand-logo { height: 50px; } .brand-tag { display: none; } }
+@media (max-width: 560px) { .brand-logo { height: 46px; } .brand-tag { display: none; } }
 .site-nav { display: flex; gap: 28px; font-size: 14px; font-weight: 500; }
 .site-nav a:hover { color: var(--teal); }
 .header-cta { display: flex; align-items: center; gap: 20px; }
@@ -191,7 +191,8 @@ p { margin: 0; }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-top: 32px; padding-bottom: 32px; }
 .footer-id { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .footer-logo { height: 52px; width: auto; }
-.site-footer nav { display: flex; gap: 24px; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer a:hover { color: #fff; }
 
 /* Instagram dialog */
@@ -209,7 +210,7 @@ p { margin: 0; }
 }
 @media (max-width: 900px) {
   .band { padding: 72px 0; }
-  .wrap { padding: 0 22px; }
+  .wrap { padding-left: 22px; padding-right: 22px; }
   .hero-grid, .library-grid, .story-grid, .card-row { grid-template-columns: 1fr; gap: 40px; }
   .hero-media { order: -1; }
   .hero-media img { aspect-ratio: 4 / 3; }
@@ -220,14 +221,31 @@ p { margin: 0; }
   .site-nav a { padding: 12px 0; border-bottom: 1px solid #EEF1F4; }
   .header-row { position: relative; }
   .header-cta .btn { min-height: 44px; padding: 0 16px; }
-  .strip { flex-wrap: wrap; gap: 14px 18px; }
-  .strip img { width: 100%; height: 180px; }
-  .strip-num { width: auto; }
+  /* Service strips on phones/tablets: photo on top, number beside the title, link underneath */
+  .strip { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 10px; align-items: start; padding: 22px 0; }
+  .strip:hover { background: transparent; }
+  .strip img { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .strip-num { width: auto; font-size: 22px; line-height: 1.25; padding-top: 2px; }
+  .strip-title { font-size: 24px; line-height: 1.2; }
+  .strip-go { grid-column: 2; min-height: 44px; }
 }
 @media (max-width: 560px) {
+  .band { padding: 56px 0; }
   .love-grid { grid-template-columns: 1fr; }
   .header-cta { display: none; }
+  .header-row { padding-top: 10px; padding-bottom: 10px; }
+  .nav-toggle { min-width: 44px; min-height: 44px; }
   .girl { flex-basis: 78%; }
+  /* Full-width, thumb-friendly buttons */
+  .btn { width: 100%; justify-content: center; }
+  .btn-row { flex-direction: column; }
+  .cta-band { padding: 64px 0; }
+  .cta-band .btn { max-width: 360px; }
+  /* Footer: stacked, with tappable links */
+  .footer-row { flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 28px; padding-bottom: 28px; }
+  .footer-id { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .site-footer nav { flex-wrap: wrap; gap: 0 22px; }
+  .site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
