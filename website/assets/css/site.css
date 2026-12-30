@@ -286,3 +286,6 @@ p { margin: 0; }
    Buttons and small text keep the deeper --teal for readability. */
 .band-white h1 em:not(.blue):not(.mint), .band-white h2 em:not(.blue):not(.mint) { color: var(--highlight); }
 .band-sand h2 em:not(.blue):not(.mint), .band-mint h2 em:not(.blue):not(.mint) { color: var(--highlight-tint); }
+/* Less space between the header and the hero photo on smaller screens */
+@media (max-width: 900px) { .band.hero { padding-top: 28px; } }
+@media (max-width: 560px) { .band.hero { padding-top: 16px; } }
