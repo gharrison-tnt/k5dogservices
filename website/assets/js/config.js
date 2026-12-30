@@ -9,7 +9,7 @@ window.K5_CONFIG = {
 
   // Behold > your JSON feed > Feed URL, e.g. https://feeds.behold.so/XXXXXXXX
   // Leave empty to show the built-in photo strip until Instagram is connected.
-  INSTAGRAM_FEED_URL: '',
+  INSTAGRAM_FEED_URL: 'https://feeds.behold.so/VyrEjzJyK3xU0t3N9rn9',
 
   // How many posts the "Latest from the pups" strip shows (the feed itself should fetch 50, see README)
   INSTAGRAM_POST_COUNT: 10,
