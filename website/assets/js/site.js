@@ -120,7 +120,16 @@
     var puppyImg = litter.litter_photo_url || IMG + PUPPY_PHOTOS[index % PUPPY_PHOTOS.length];
     var damTag = 'k5' + String(damName).split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
     var photoAttrs = { src: puppyImg, alt: 'Puppies from ' + title, loading: 'lazy' };
-    if (!litter.litter_photo_url) photoAttrs['data-ig-tag'] = damTag + ' k5puppies';
+    // Instagram wins over the portal. Order of preference for the card photo:
+    //   1. the post Katie pinned in the portal (instagram_pin_url)
+    //   2. the newest post with this litter's own tag (instagram_tag, e.g. #k5mylee27)
+    //   3. no litter tag set: the newest post tagged with the mom's name (#k5mylee)
+    //   4. the portal photo; with no portal photo, the newest #k5puppies post
+    var litterTag = cleanTag(litter.instagram_tag);
+    var tagList = litterTag ? [litterTag] : [damTag];
+    if (!litter.litter_photo_url) tagList.push('k5puppies');
+    photoAttrs['data-ig-tag'] = tagList.join(' ');
+    if (litter.instagram_pin_url) photoAttrs['data-ig-pin'] = litter.instagram_pin_url;
 
     return el('article', { className: 'litter', 'data-group': group }, [
       el('div', { className: 'litter-photo' }, [
@@ -164,7 +173,13 @@
     litters = (rows || [])
       .map(function (row) { return Object.assign({}, row, { group: groupFor(row.status) }); })
       .filter(function (row) { return row.group; })
-      .sort(function (a, b) { return GROUP_ORDER[a.group] - GROUP_ORDER[b.group]; });
+      // Katie's website_order (1, 2, 3…) comes first; unnumbered litters follow, grouped by status.
+      .sort(function (a, b) {
+        var ao = a.website_order == null ? Infinity : Number(a.website_order);
+        var bo = b.website_order == null ? Infinity : Number(b.website_order);
+        if (ao !== bo) return ao - bo;
+        return GROUP_ORDER[a.group] - GROUP_ORDER[b.group];
+      });
     if (litterNote) {
       litterNote.textContent = isSample
         ? 'Sample litters shown for preview. Live litters come from the K5 portal.'
@@ -294,21 +309,36 @@
     return igPosts.filter(function (p) { return p.tags.indexOf(t) > -1; });
   }
 
+  // "https://www.instagram.com/reel/ABC123/?igsh=..." -> "abc123"
+  function postCode(url) {
+    var m = String(url || '').match(/instagram\.com\/(?:[^\/]+\/)?(?:p|reel|reels|tv)\/([^\/?#]+)/i);
+    return m ? m[1].toLowerCase() : '';
+  }
+
+  function showPost(img, post) {
+    img.src = post.full || post.image;
+    img.removeAttribute('srcset');
+    if (post.caption) img.alt = post.caption.slice(0, 120);
+  }
+
   function applyTags(root) {
     if (!igPosts.length) return;
     var scope = root || document;
     var used = {};
-    scope.querySelectorAll('img[data-ig-tag]').forEach(function (img) {
-      var wanted = img.getAttribute('data-ig-tag').split(/\s+/).filter(Boolean);
+    scope.querySelectorAll('img[data-ig-tag], img[data-ig-pin]').forEach(function (img) {
+      var pin = postCode(img.getAttribute('data-ig-pin'));
+      if (pin) {
+        var pinned = igPosts.filter(function (p) { return postCode(p.link) === pin; })[0];
+        if (pinned) { showPost(img, pinned); return; }
+      }
+      var wanted = (img.getAttribute('data-ig-tag') || '').split(/\s+/).filter(Boolean);
       for (var i = 0; i < wanted.length; i++) {
         var key = cleanTag(wanted[i]);
         var matches = postsWith(key);
         var n = used[key] || 0;
         if (matches[n]) {
           used[key] = n + 1;
-          img.src = matches[n].full || matches[n].image;
-          img.removeAttribute('srcset');
-          if (matches[n].caption) img.alt = matches[n].caption.slice(0, 120);
+          showPost(img, matches[n]);
           return;
         }
       }
