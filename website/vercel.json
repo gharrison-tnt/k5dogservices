@@ -1,0 +1,79 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#story",
+      "permanent": true
+    },
+    {
+      "source": "/whelping",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/breeding",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/k5-fleet",
+      "destination": "/#girls",
+      "permanent": true
+    },
+    {
+      "source": "/puppies",
+      "destination": "/#litters",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#top",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/#library",
+      "permanent": true
+    },
+    {
+      "source": "/training",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/canine-care",
+      "destination": "/#services",
+      "permanent": true
+    }
+  ]
+}
