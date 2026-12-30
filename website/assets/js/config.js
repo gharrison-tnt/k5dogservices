@@ -5,7 +5,7 @@ window.K5_CONFIG = {
   SUPABASE_URL: 'https://iuqbvcrvkxnjvjpadhki.supabase.co',
 
   // Supabase > Project Settings > API: the anon / publishable key (NOT the service role key)
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_ANON_KEY: 'sb_publishable_NChnj0KMZrOnA1QfVo5U9Q_vTwzDZzf',
 
   // Behold > your JSON feed > Feed URL, e.g. https://feeds.behold.so/XXXXXXXX
   // Leave empty to show the built-in photo strip until Instagram is connected.
