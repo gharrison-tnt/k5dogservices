@@ -1,12 +1,17 @@
 /* K5 Dog Services · Editorial Bright
-   Palette: navy #1B2A44, teal #2C7472, blue accent #2C6E9E, mint #9ED3CF, off-white #F4F6F8 */
+   Palette from Katie's logo: navy #1B2A44, teal #318172 (logo hue, readable with white text), logo mint #91D3C6, logo tan #EABB89, blue accent #2C6E9E */
 :root {
   --navy: #1B2A44;
   --navy-deep: #142035;
-  --teal: #2C7472;
-  --teal-dark: #23605E;
+  --teal: #318172;
+  --teal-dark: #276B5F;
   --blue: #2C6E9E;
-  --mint: #9ED3CF;
+  --mint: #91D3C6;
+  --highlight: #36A18B;
+  --highlight-tint: #339985;
+  --tan: #EABB89;
+  --sand: #FBF3EA;
+  --mint-tint: #EDF7F4;
   --ink: #1B2A44;
   --muted: #3E4C66;
   --line: #D6DEE6;
@@ -41,6 +46,8 @@ p { margin: 0; }
 .band-offwhite { background: var(--offwhite); }
 .band-teal { background: var(--teal); color: #fff; }
 .band-navy { background: var(--navy); color: #fff; }
+.band-sand { background: var(--sand); }
+.band-mint { background: var(--mint-tint); }
 .center { text-align: center; }
 
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
@@ -257,3 +264,25 @@ p { margin: 0; }
 .strip-tagline { display: block; margin-top: 4px; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.4; color: var(--teal); }
 .tagline { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.4; color: var(--muted); margin-bottom: 10px; }
 .head-note.on-dark { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.4; }
+
+/* Resource Library on navy */
+#library.band-navy h2, #library.band-navy .tagline { color: #fff; }
+#library.band-navy em { color: var(--mint); }
+#library.band-navy .eyebrow { color: var(--mint); }
+#library.band-navy .body, #library.band-navy .fine { color: #D6DDE8; }
+#library.band-navy label { color: #fff; }
+#library.band-navy input { border-color: transparent; }
+#library.band-navy .btn-primary { background: var(--mint); border-color: var(--mint); color: var(--navy); }
+#library.band-navy .btn-primary:hover { background: #A9DDD2; border-color: #A9DDD2; }
+#library.band-navy .guide img { border-color: rgba(255,255,255,0.12); }
+#library.band-navy .guide figcaption { color: #fff; }
+#library.band-navy .guide .tag { background: var(--tan); color: var(--navy); }
+/* Community on sand: cards keep white, tan accents */
+#community.band-sand .card { border-color: #EADBC8; }
+/* Small teal text on tinted bands uses the deeper teal for readability */
+.band-sand .eyebrow, .band-mint .eyebrow, .band-sand .fine, .band-mint .fine { color: var(--teal-dark); }
+
+/* Headline highlight words: brighter logo teal so they pop against the navy lettering.
+   Buttons and small text keep the deeper --teal for readability. */
+.band-white h1 em:not(.blue):not(.mint), .band-white h2 em:not(.blue):not(.mint) { color: var(--highlight); }
+.band-sand h2 em:not(.blue):not(.mint), .band-mint h2 em:not(.blue):not(.mint) { color: var(--highlight-tint); }
