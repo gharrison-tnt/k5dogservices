@@ -113,7 +113,7 @@
     var sub = [];
     if (group === 'available' && litter.born_date) sub.push('Born ' + formatDate(litter.born_date));
     if (group === 'soon' && litter.expected_date) sub.push('Expected ' + formatDate(litter.expected_date));
-    if (group === 'planned') sub.push('Planned pairing');
+    if (group === 'planned') sub.push(litter.expected_date ? 'Planned for ' + formatDate(litter.expected_date) : 'Planned pairing');
     if (litter.note) sub.push(litter.note);
     if (!sub.length) sub.push(GROUP_LABEL[group]);
 
