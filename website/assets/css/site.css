@@ -1,8 +1,8 @@
 /* K5 Dog Services · Editorial Bright
-   Palette from Katie's logo: navy #1B2A44, teal #318172 (logo hue, readable with white text), logo mint #91D3C6, logo tan #EABB89, blue accent #2C6E9E */
+   Palette from Katie's logo: navy #162B4D, teal #318172 (logo hue, readable with white text), logo mint #91D3C6, logo tan #EABB89, blue accent #2C6E9E */
 :root {
-  --navy: #1B2A44;
-  --navy-deep: #142035;
+  --navy: #162B4D;
+  --navy-deep: #162B4D;
   --teal: #318172;
   --teal-dark: #276B5F;
   --blue: #2C6E9E;
@@ -194,7 +194,9 @@ p { margin: 0; }
 .cta-band { padding: 96px 0; }
 .cta-band h2 { max-width: 800px; margin: 0 auto 16px; font-size: clamp(36px, 4.6vw, 52px); }
 .cta-band p { margin-bottom: 32px; font-size: 17px; }
-.site-footer { background: var(--navy-deep); color: #C9D2E0; font-size: 13px; }
+.site-footer { background: var(--navy); color: #C9D2E0; font-size: 13px; }
+.site-footer .footer-row { background: linear-gradient(rgba(145, 211, 198, 0.22), rgba(145, 211, 198, 0.22)) center top / calc(100% - 80px) 1px no-repeat; }
+@media (max-width: 900px) { .site-footer .footer-row { background-size: calc(100% - 44px) 1px; } }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-top: 32px; padding-bottom: 32px; }
 .footer-id { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .footer-logo { height: 52px; width: auto; }
