@@ -96,7 +96,7 @@
     if (/(complete|closed|gone|sold out|archiv|cancel)/.test(s)) return null;
     if (/plan/.test(s)) return 'planned';
     if (/(expect|pregnan|confirm|bred|due|upcoming)/.test(s)) return 'soon';
-    if (/(born|whelp|avail|nursing|reserv|open|current|active)/.test(s)) return 'available';
+    if (/(born|ready|whelp|avail|nursing|reserv|open|current|active)/.test(s)) return 'available';
     return 'soon';
   }
 
