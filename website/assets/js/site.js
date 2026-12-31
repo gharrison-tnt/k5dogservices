@@ -135,17 +135,14 @@
     if (!sub.length) sub.push(GROUP_LABEL[group]);
 
     var puppyImg = litter.litter_photo_url || IMG + PUPPY_PHOTOS[index % PUPPY_PHOTOS.length];
-    var damTag = 'k5' + String(damName).split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
     var photoAttrs = { src: puppyImg, alt: 'Puppies from ' + title, loading: 'lazy' };
-    // Instagram wins over the portal. Order of preference for the card photo:
+    // Card photo, in order of preference:
     //   1. the post Katie pinned in the portal (instagram_pin_url)
-    //   2. the newest post with this litter's own tag (instagram_tag, e.g. #k5mylee27)
-    //   3. no litter tag set: the newest post tagged with the mom's name (#k5mylee)
-    //   4. the portal photo; with no portal photo, the newest #k5puppies post
+    //   2. the newest post with this litter's own tag (instagram_tag, e.g. #k5koko27)
+    //   3. the portal photo (website_photo_url)
+    //   4. a built-in puppy photo
     var litterTag = cleanTag(litter.instagram_tag);
-    var tagList = litterTag ? [litterTag] : [damTag];
-    if (!litter.litter_photo_url) tagList.push('k5puppies');
-    photoAttrs['data-ig-tag'] = tagList.join(' ');
+    if (litterTag) photoAttrs['data-ig-tag'] = litterTag;
     if (litter.instagram_pin_url) photoAttrs['data-ig-pin'] = litter.instagram_pin_url;
 
     return el('article', { className: 'litter', 'data-group': group }, [
@@ -313,6 +310,8 @@
   }
 
   /* Tag placement
+     In use today: litter card photos (each litter's own tag) and the #k5tips guides strip.
+     The other photos are evergreen; to make one Instagram-driven again, give its <img> a data-ig-tag.
      Any element on the page can ask for Instagram posts by hashtag:
        <img data-ig-tag="k5whelping">          shows the newest post tagged #k5whelping
        <img data-ig-tag="k5pennee k5puppies">  tries #k5pennee first, then #k5puppies
